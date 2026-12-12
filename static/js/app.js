@@ -91,6 +91,19 @@
 
   function renderHero() {
     const p = D.paper;
+    // Optional data.js controls; existing configurations need no edits.
+    const spacing = p.heroSpacing || {};
+    const hero = $("#hero");
+    for (const [key, property, unit, min] of [
+      ["titleLineHeight", "--hero-title-line-height", "", 1],
+      ["textLineHeight", "--hero-text-line-height", "", 1],
+      ["sectionGapRem", "--hero-section-gap", "rem", 0]
+    ]) {
+      const value = spacing[key];
+      if (typeof value === "number" && Number.isFinite(value) && value >= min) {
+        hero.style.setProperty(property, `${value}${unit}`);
+      }
+    }
     text($("#hero-eyebrow"), p.eyebrow || "");
     if (!p.eyebrow) $("#hero-eyebrow")?.remove();
     $("#hero-title").innerHTML = p.titleHtml || S.escapeHtml(p.shortTitle || "");
@@ -182,6 +195,41 @@
     for(const opt of options){select.add(new Option(opt.label,opt.id,false,opt.id===value));const b=el('button','button is-small is-rounded choice-button');b.type='button';b.textContent=opt.label;b.dataset.value=opt.id;b.setAttribute('aria-pressed',String(opt.id===value));b.classList.toggle('is-active',opt.id===value);b.addEventListener('click',()=>{if(opt.id!==value)onChange(opt.id);});buttons.append(b);}
     select.addEventListener('change',()=>onChange(select.value));wrap.append(select,buttons);return wrap;
   }
+  // Scene statistics carried over from the v1 website (not gallery asset counts).
+  // Override these if the v2 reconstruction uses a different image subset or area.
+  const v1SceneMetadata = {
+    "gauu-scene": {
+      lower: {images: 670, area: "1.02 sq.km."},
+      upper: {images: 715, area: "0.923 sq.km."},
+      lfls: {images: 1106, area: "1.467 sq.km."},
+      sziit: {images: 1215, area: "1.557 sq.km."}
+    },
+    "urban-scene-3d": {residence: {images: 2582, area: "0.1 sq.km."}}
+  };
+  function sceneMetadataChips(scene) {
+    const names = {"gauu-scene": "GauU-Scene", "urban-scene-3d": "UrbanScene3D"};
+    const metadata = {
+      ...v1SceneMetadata[scene.dataset]?.[scene.id],
+      ...scene.metadata,
+      ...D.media.sceneMetadata?.[scene.id]
+    };
+    const chips = el("div", "meta-chips gallery-context");
+    chips.setAttribute("aria-label", "Selected scene details");
+    const fields = [
+      ["Dataset", names[scene.dataset] || scene.dataset],
+      ["Scene", scene.label],
+      ["Images", metadata.images],
+      ["Area", metadata.area]
+    ];
+    for (const [label, value] of fields) {
+      const chip = el("span");
+      const key = el("b");
+      key.textContent = label;
+      chip.append(key, document.createTextNode(value == null || String(value).trim() === "" ? "Not specified" : String(value)));
+      chips.append(chip);
+    }
+    return chips;
+  }
   function createExplorer(m, kind, teaser=false) {
     const card=el('div','widget-card phase1-explorer');const controls=el('div','widget-controls wrap-controls');const note=el('p','caption explorer-note');note.setAttribute('role','status');const content=el('div','explorer-content');const transport=el('div','explorer-transport');card.append(controls,content,transport,note);
     const ref=m.reference_method, baselines=Object.keys(m.methods).filter(k=>k!==ref);
@@ -237,7 +285,7 @@
       if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>visibility(entries.some(e=>e.isIntersecting)),{threshold:0});observer.observe(content);}else visibility(true);
       if(teaser)sliders.forEach(s=>s.load());
       syncAnimation();
-      const detail=el('p','caption gallery-context');detail.textContent=`${scene.label} · ${scene.dataset==='gauu-scene'?'GauU-Scene':scene.dataset==='urban-scene-3d'?'UrbanScene3D':scene.dataset}${view?' · View '+view.id:''}`;content.before(detail);
+      if (!teaser) content.before(sceneMetadataChips(scene));
       if(validBaselines.length<baselines.length)issue('Some baseline media is not configured for this render selection.');
     }
     render();return card;

@@ -2,22 +2,28 @@
 window.CITYMESH3R_DATA = {
   theme: { default: "dark", rememberChoice: true },
   analytics: { enabled: false, googleTagId: "" }, // Set a verified property before enabling.
-  nav: { brand: "City-Mesh3R-v2", abstract: "Abstract", method: "Method", images: "Images", videos: "Videos", results: "Results", bibtex: "BibTeX" },
+  // nav: { brand: "City-Mesh3R-v2", abstract: "Abstract", method: "Method", images: "Images", videos: "Videos", results: "Results", bibtex: "BibTeX" },
+  nav: { brand: "City-Mesh3R-v2", abstract: "Abstract", method: "Method", images: "Images", videos: "Videos", results: "Results"},
   paper: {
     titleHtml: "<span>City-Mesh3R-v2</span>: Efficient and High-Quality City-Scale 3D Mesh Reconstruction",
     shortTitle: "City-Mesh3R-v2",
-    affiliations: ["Visual Computing and Embodied AI, TCS Research, India", "* Equal contribution; author order determined randomly among equal contributors."],
-    venue: { text: "NeurIPS 2026 · PhysWorldAI Workshop" },
+    affiliations: ["Visual Computing and Embodied AI, TCS Research, India", "* Equal contribution; author order determined randomly among them"],
+    venue: { text: "NeurIPS 2026 · PhysWorldAI Workshop", href:"https://physworld-org.github.io/physworld.github.io/"},
     links: [
-      { label: "Paper", icon: "fas fa-file-pdf", href: "" }, // Set the public paper URL here when available.
+      { label: "Paper", icon: "fas fa-file-pdf", href: "https://openreview.net/pdf?id=aPmfNr8H0q" }, // Set the public paper URL here when available.
       { label: "Previous Work (v1)", icon: "fas fa-history", href: "https://citymesh3r.github.io/" },
       { label: "Qualitative Images", icon: "fas fa-image", href: "#image-comparisons" },
       { label: "Qualitative Videos", icon: "fas fa-play", href: "#video-comparisons" },
-      { label: "BibTeX", icon: "fas fa-quote-right", href: "#bibtex" }
+      //{ label: "BibTeX", icon: "fas fa-quote-right", href: "#bibtex" }
     ],
-    tagline: "Sharper details. Smoother surfaces. Faster reconstruction."
+    tagline: "Sharper details. Smoother surfaces. Faster reconstruction.",
+    heroSpacing: {
+        titleLineHeight: 1.16,
+        textLineHeight: 1.65,
+        sectionGapRem: 1.1
+    },
   },
-  authors: [{name:"Sourav Ghosh*"},{name:"Sayan Paul*",href:"https://sayanpaul.com"},{name:"Soumyadip Maity"},{name:"Siddharth Katageri"},{name:"Sanjana Sinha"}],
+  authors: [{name:"Sourav Ghosh*"},{name:"Sayan Paul*"},{name:"Soumyadip Maity"},{name:"Siddharth Katageri"},{name:"Sanjana Sinha"}],
   headings: {
     abstract: {title:"Abstract"},
     contributions: {title:"What’s New in v2?",text:"Four contributions towards accurate, efficient city-scale mesh reconstruction."},
@@ -40,7 +46,20 @@ window.CITYMESH3R_DATA = {
     {icon:"fa-solid fa-vector-square",title:"Frozen boundary support band",text:"Stabilize optimization of partitioned city-scale meshes while substantially reducing mesh-refinement runtime."},
     {icon:"fa-solid fa-chart-simple",title:"Controlled evaluation protocol",text:"Reduce dependence on mesh tessellation density and enable consistent comparison across methods."}
   ],
-  media: { manifest: "static/data/media-manifest.json", defaultScene:"lower", defaultBaseline:"citymesh3r-v1", defaultMode:"focus", renderLabels:{mesh:"Mesh",normals:"Normals"} },
+  media: { 
+    manifest: "static/data/media-manifest.json", 
+    defaultScene:"lower", 
+    defaultBaseline:"citymesh3r-v1", 
+    defaultMode:"focus", 
+    renderLabels:{mesh:"Mesh",normals:"Normals"},
+    sceneMetadata: {
+        lower:     { images: 670,  area: "1.02 sq.km." },
+        upper:     { images: 715,  area: "0.923 sq.km." },
+        lfls:      { images: 1106, area: "1.467 sq.km." },
+        sziit:     { images: 1215, area: "1.557 sq.km." },
+        residence: { images: 2582, area: "0.1 sq.km." }
+    },
+  },
   methods: [
     {id:"citygs-v2",label:"CityGS-v2",color:"#ef6464"},
     {id:"citygs-x",label:"CityGS-X",color:"#e6a23c"},

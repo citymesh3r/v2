@@ -416,8 +416,11 @@ code, pre, .bibtex { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular
   box-shadow: var(--shadow);
   border: 1px solid var(--line);
 }
-:root[data-theme="light"] .bibtex { background: #0f172a; color: #e2e8f0; }
+:root[data-theme="light"] .bibtex { background: var(--bg-soft); color: var(--text); }
+.bibtex code { color: inherit; background: transparent; padding: 0; }
 .site-footer { background: #050914; color: #cbd5e1; padding: 2.5rem 1.5rem; }
+:root[data-theme="light"] .site-footer { background: var(--bg-soft); color: var(--muted); border-top: 1px solid var(--line); }
+.site-footer a { color: var(--brand-dark); }
 
 @media (max-width: 1100px) {
   .card-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -721,3 +724,24 @@ html, body { margin: 0; min-width: 0; }
   .plot-tick { font-size:13px; }
   .plot-point-label { font-size:12px; }
 }
+
+/* Phase 1 rev3: optional hero spacing configuration and v1 scene chips. */
+#hero {
+  --hero-title-line-height: 1.16;
+  --hero-text-line-height: 1.65;
+  --hero-section-gap: 1.1rem;
+}
+#hero .main-title { line-height: var(--hero-title-line-height); margin-block: var(--hero-section-gap) 0; }
+#hero .authors, #hero .affiliations, #hero .venue-line, #hero .tagline {
+  line-height: var(--hero-text-line-height);
+  margin-top: var(--hero-section-gap);
+}
+#hero .button-row { margin-top: var(--hero-section-gap); }
+#hero .author-block a { color: var(--brand-dark); text-decoration: none; }
+#hero .author-block a:hover, #hero .author-block a:focus-visible { color: var(--text); text-decoration: none; }
+.phase1-explorer .gallery-context.meta-chips {
+  justify-content: flex-start;
+  max-width: none;
+  margin: 0 0 .9rem;
+}
+.phase1-explorer .gallery-context.meta-chips span { white-space: normal; overflow-wrap: anywhere; }
