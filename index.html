@@ -4,176 +4,126 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="City-Mesh3R-v2: Efficient and High-Quality City-Scale 3D Mesh Reconstruction" />
-  <meta name="keywords" content="City-Mesh3R-v2, 3D reconstruction, city-scale mesh, multi-view RGB, simulation-ready mesh" />
-  <meta name="theme-color" content="#070b12" />
+  <meta name="keywords" content="City-Mesh3R, 3D reconstruction, city-scale mesh, multi-view images, simulation-ready mesh" />
   <title>City-Mesh3R-v2</title>
-  <!-- Keep typography consistent with the v1 project page. -->
-  <link rel="stylesheet" href="https://citymesh3r.github.io/static/vendor/google-fonts/fonts.css" />
-  <style>
-    /* Adapted from citymesh3r.github.io/static/css/style.css; inlined for this temporary one-file page. */
-    :root {
-      color-scheme: dark;
-      --bg: #070b12; --bg-soft: #0e1624; --bg-elevated: #111c2d;
-      --text: #e8eef8; --muted: #9fb0c7; --line: rgba(148, 163, 184, 0.22);
-      --brand: #38bdf8; --brand-dark: #7dd3fc; --brand-contrast: #06131f;
-      --card: rgba(17, 28, 45, 0.86); --card-solid: #111c2d;
-      --shadow: 0 22px 60px rgba(0, 0, 0, 0.35); --radius: 22px;
-    }
-    :root[data-theme="light"] {
-      color-scheme: light;
-      --bg: #ffffff; --bg-soft: #f7f9fc; --bg-elevated: #ffffff;
-      --text: #0f172a; --muted: #64748b; --line: #e2e8f0;
-      --brand: #0ea5e9; --brand-dark: #0369a1; --brand-contrast: #ffffff;
-      --card: #ffffff; --card-solid: #ffffff;
-      --shadow: 0 18px 50px rgba(15, 23, 42, 0.10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text); background: var(--bg); padding-top: 3.25rem;
-    }
-    a { color: var(--brand-dark); }
-    .container { margin: 0 auto; width: 100%; }
-    .is-max-widescreen { max-width: 1152px; }
-    .is-max-desktop { max-width: 960px; }
-    .has-text-centered { text-align: center; }
-    .site-nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-      min-height: 3.25rem;
-      border-bottom: 1px solid var(--line); backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
-    }
-    .site-nav .container { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding: 0 1rem; }
-    .brand-mark { font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; color: var(--text); text-decoration: none; }
-    .nav-actions { display: flex; align-items: center; gap: 0.25rem; }
-    .nav-item { color: var(--muted); font-size: 1rem; font-weight: 650; text-decoration: none; padding: 0.5rem 0.75rem; border-radius: 6px; }
-    .nav-item:hover, .nav-item:focus-visible { color: var(--text); background: color-mix(in srgb, var(--brand) 10%, transparent); }
-    .theme-toggle { border: 0; background: transparent; cursor: pointer; font: inherit; }
-    .section-pad { padding: 5rem 1.5rem; }
-    .alt-bg { background: var(--bg-soft); }
-    .hero-gradient {
-      min-height: auto; display: flex; align-items: center;
-      padding-top: 4.2rem; padding-bottom: 1.4rem;
-      background:
-        radial-gradient(circle at 20% 12%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 34%),
-        radial-gradient(circle at 82% 8%, rgba(34,197,94,0.16), transparent 32%),
-        linear-gradient(180deg, color-mix(in srgb, var(--bg-soft) 58%, var(--bg)) 0%, var(--bg) 100%);
-    }
-    .main-title {
-      max-width: 1120px; margin: 0.95rem auto 0.8rem;
-      font-size: clamp(2.05rem, 3.2vw, 4.35rem); line-height: 1.02;
-      font-weight: 700; letter-spacing: -0.065em;
-    }
-    .main-title span { color: var(--brand-dark); }
-    .authors { margin-top: 0.95rem; font-size: 1.08rem; color: var(--text); line-height: 1.9; }
-    .author-block { display: inline-block; margin: 0 0.25rem; white-space: nowrap; }
-    .author-sep { color: color-mix(in srgb, var(--muted) 58%, transparent); }
-    .affiliations { color: var(--muted); margin-top: 0.55rem; font-weight: 550; }
-    .equal-contrib { color: var(--muted); font-size: 0.86rem; margin: 0.45rem auto 0; }
-    .section-heading { margin-bottom: 2.2rem; }
-    .section-heading.centered { text-align: center; }
-    .section-heading h2 {
-      font-size: clamp(1.8rem, 3vw, 2.65rem); font-weight: 800;
-      letter-spacing: -0.05em; margin: 0 0 0.65rem; color: var(--text);
-    }
-    .paper-text {
-      font-size: 1.05rem; line-height: 1.78;
-      color: color-mix(in srgb, var(--text) 88%, var(--muted)); text-align: justify;
-    }
-    .paper-text p { margin: 0; }
-    .coming-soon { border-top: 1px solid var(--line); }
-    .coming-soon .section-heading { margin-bottom: 0; }
-    .coming-soon p { color: var(--muted); line-height: 1.65; margin: 0.3rem auto 0; max-width: 650px; }
-    .site-footer { background: #050914; color: #cbd5e1; padding: 2.5rem 1.5rem; font-size: 0.9rem; }
-    .site-footer p { margin: 0; }
-    @media (max-width: 700px) {
-      .section-pad { padding: 3.5rem 1rem; }
-      .hero-gradient { padding-top: 3.2rem; padding-bottom: 1.1rem; }
-      .main-title { font-size: clamp(2rem, 12vw, 3rem); line-height: 1.03; }
-      .authors { font-size: 1rem; }
-      .paper-text { text-align: left; }
-      .nav-item { padding: 0.45rem 0.5rem; font-size: 0.9rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+<link rel="stylesheet" href="static/vendor/google-fonts/fonts.css">
+  <link rel="stylesheet" href="static/vendor/bulma/bulma.min.css">
+  <link rel="stylesheet" href="static/vendor/academicons/css/academicons.min.css">
+  <link rel="stylesheet" href="static/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <div class="container is-max-widescreen">
-      <a class="brand-mark" href="#hero">City-Mesh3R-v2</a>
-      <div class="nav-actions">
-        <a class="nav-item" href="#abstract">Abstract</a>
-        <button id="theme-toggle" class="nav-item theme-toggle" type="button" aria-label="Switch to light theme">
-          <span id="theme-symbol" aria-hidden="true">☾</span> <span id="theme-label">Dark</span>
+  <nav class="navbar is-fixed-top site-nav" aria-label="main navigation">
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item brand-mark" href="#hero" data-text="nav.brand">City-Mesh3R-v2</a>
+        <button class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="site-navbar-menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
+      </div>
+      <div id="site-navbar-menu" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="#abstract" data-text="nav.abstract">Abstract</a>
+          <a class="navbar-item" href="#contributions">What’s New</a>
+          <a class="navbar-item" href="#method" data-text="nav.method" hidden>Method</a>
+          <a class="navbar-item" href="#image-comparisons" data-text="nav.images">Images</a>
+          <a class="navbar-item" href="#video-comparisons" data-text="nav.videos">Videos</a>
+          <a class="navbar-item" href="#results" data-text="nav.results">Results</a>
+          <a class="navbar-item" href="#bibtex" data-text="nav.bibtex">BibTeX</a>
+          <button id="theme-toggle" class="navbar-item theme-toggle" type="button" aria-label="Toggle light/dark theme">
+            <span class="icon"><i class="fa-solid fa-moon"></i></span>
+            <span class="theme-toggle-label">Dark</span>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
 
-  <!-- Identical hero / abstract container structure and typography to the v1 project page. -->
+  <!-- Section order is intentionally controlled here. Move whole <section> blocks to reorder the page. -->
+
   <section id="hero" class="hero section-pad hero-gradient">
     <div class="container is-max-widescreen has-text-centered">
-      <h1 class="main-title"><span>City-Mesh3R-v2</span>: Efficient and High-Quality <br> City-Scale 3D Mesh Reconstruction</h1>
-      <div class="authors" aria-label="Authors">
-        <span class="author-block">Sourav Ghosh<sup>*</sup></span><span class="author-sep">·</span>
-        <span class="author-block">Sayan Paul<sup>*</sup></span><span class="author-sep">·</span>
-        <span class="author-block">Soumyadip Maity</span><span class="author-sep">·</span>
-        <span class="author-block">Siddharth Katageri</span><span class="author-sep">·</span>
-        <span class="author-block">Sanjana Sinha</span>
-      </div>
-      <div class="affiliations">Visual Computing &amp; Embodied AI Lab, TCS Research, India</div>
-      <p class="equal-contrib"><sup>*</sup> Equal contributions; author order determined randomly.</p>
+      <p id="hero-eyebrow" class="eyebrow"></p>
+      <h1 id="hero-title" class="main-title"></h1>
+      <div id="authors" class="authors"></div>
+      <div id="affiliations" class="affiliations"></div>
+      <div id="venue-line" class="venue-line"></div>
+      <div id="paper-links" class="button-row"></div>
+      <p id="tagline" class="tagline"></p>
+    </div>
+  </section>
+
+  <section id="teaser" class="section section-pad compact-top">
+    <div class="container is-max-widescreen">
+      <div id="teaser-media" class="hero-media" aria-live="polite"></div>
+      <p id="teaser-caption" class="caption centered-caption">Our method reconstructs simulation-ready watertight 3D meshes with high geometric fidelity and smooth surface normals from input multi-view images of large-scale urban scenes from the GauU-Scene dataset. In contrast, existing methods CityGS-v2, CityGS-X, and City-Mesh3R produce meshes with irregular surface normals, missing regions, and inaccurate geometric details.</p>
     </div>
   </section>
 
   <section id="abstract" class="section section-pad alt-bg">
     <div class="container is-max-desktop">
-      <div class="section-heading centered"><h2>Abstract</h2></div>
-      <div class="paper-text">
-        <p>High-fidelity, simulation-ready city-scale 3D mesh reconstruction from multi-view RGB images remains an open challenge due to the scale and geometric complexity of recovering fine-grained urban surfaces solely from 2D image cues. Existing scalable approaches typically adopt hierarchical pipelines based on scene partitioning, per-partition Gaussian or mesh reconstruction, and subsequent global geometry merging. However, these methods often produce irregular mesh surfaces and structural distortions that limit their suitability for downstream simulation applications. In this paper, we propose a novel mesh optimization framework based on a three-stage hybrid optimization strategy that jointly improves convergence, geometric fidelity, and surface regularity while preserving fine-grained urban details. We further introduce a detail-aware surface regularization loss that suppresses local mesh artifacts, including noise and geometric distortions. City-Mesh3R-v2 also enhances the scalability of city-scale reconstruction through boundary-aware partition optimization, which stabilizes mesh refinement. Experiments on large-scale urban reconstruction benchmarks demonstrate that City-Mesh3R-v2 achieves higher geometric accuracy and superior mesh quality than the compared state-of-the-art city-scale reconstruction methods. The proposed frozen boundary support band enables up to a 3× speedup in mesh refinement relative to City-Mesh3R, while the complete pipeline achieves the lowest average end-to-end runtime to reconstruct the mesh surface from the sparse SFM, among the evaluated methods. These results highlight the effectiveness of City-Mesh3R-v2 for scalable, efficient, and simulation-ready city-scale 3D mesh reconstruction.</p>
+      <div class="section-heading centered" data-heading="abstract"></div>
+      <div id="abstract-text" class="paper-text"></div>
+    </div>
+  </section>
+
+  <section id="contributions" class="section section-pad">
+    <div class="container is-max-widescreen">
+      <div class="section-heading centered" data-heading="contributions"></div>
+      <div id="contribution-grid" class="card-grid four"></div>
+    </div>
+  </section>
+
+
+  <!-- Phase 2: enable only once method content is ready. -->
+  <section id="method" class="section section-pad alt-bg" hidden>
+    <div class="container is-max-widescreen" id="method-content"></div>
+  </section>
+  <section id="image-comparisons" class="section section-pad alt-bg">
+    <div class="container is-max-widescreen">
+      <div class="section-heading centered" data-heading="images"></div>
+      <div id="image-gallery"></div>
+    </div>
+  </section>
+  <section id="video-comparisons" class="section section-pad">
+    <div class="container is-max-widescreen">
+      <div class="section-heading centered" data-heading="videos"></div>
+      <div id="video-gallery"></div>
+    </div>
+  </section>
+  <section id="results" class="section section-pad alt-bg">
+    <div class="container is-max-widescreen">
+      <div class="section-heading centered" data-heading="results"></div>
+      <div id="plots"></div>
+      <div id="tables"></div>
+      <div class="section-heading compact centered ablation-heading" data-heading="ablations"></div>
+      <div id="ablation-tables"></div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="section section-pad">
+    <div class="container is-max-desktop">
+      <div class="section-heading centered" data-heading="bibtex"></div>
+      <div class="bibtex-wrap">
+        <button id="copy-bibtex" class="button is-small is-rounded copy-bibtex" type="button">
+          <span class="icon"><i class="fa-regular fa-copy"></i></span><span>Copy</span>
+        </button>
+        <pre class="bibtex"><code id="bibtex-code"></code></pre>
       </div>
     </div>
   </section>
 
-  <section id="coming-soon" class="section section-pad coming-soon">
+  <footer class="footer site-footer">
     <div class="container is-max-desktop has-text-centered">
-      <div class="section-heading centered">
-        <h2>More Details Coming Soon</h2>
-        <p>The full project page, paper, methodology, results, and additional materials will be available soon.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container is-max-desktop has-text-centered">
-      <p>City-Mesh3R-v2 · Visual Computing &amp; Embodied AI Lab, TCS Research, India</p>
+      <p id="footer-text"></p>
     </div>
   </footer>
 
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const button = document.getElementById('theme-toggle');
-      const symbol = document.getElementById('theme-symbol');
-      const label = document.getElementById('theme-label');
-      const key = 'citymesh3r-v2-theme';
-      function applyTheme(value) {
-        const theme = value === 'light' ? 'light' : 'dark';
-        root.dataset.theme = theme;
-        symbol.textContent = theme === 'dark' ? '☾' : '☀';
-        label.textContent = theme === 'dark' ? 'Dark' : 'Light';
-        button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#070b12' : '#ffffff';
-      }
-      try { applyTheme(localStorage.getItem(key) || 'dark'); } catch { applyTheme('dark'); }
-      button.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        try { localStorage.setItem(key, next); } catch { /* Storage may be disabled. */ }
-      });
-    })();
-  </script>
+  <script src="static/js/data.js"></script>
+  <script src="static/js/analytics.js"></script>
+  <script src="static/js/slider.js"></script>
+  <script src="static/js/charts.js"></script>
+  <script src="static/js/method.js"></script>
+  <script src="static/js/app.js"></script>
 </body>
 </html>

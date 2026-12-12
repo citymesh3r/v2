@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "reference_method": "citymesh3r-v2",
+  "methods": {
+    "citygs-v2": "CityGS-v2",
+    "citygs-x": "CityGS-X",
+    "citymesh3r-v1": "City-Mesh3R-v1",
+    "citymesh3r-v2": "City-Mesh3R-v2"
+  },
+  "teaser": {
+    "scene": "lower",
+    "view": "03"
+  },
+  "scenes": [
+    {
+      "id": "lower",
+      "label": "CUHK-LOWER",
+      "dataset": "gauu-scene",
+      "images": [
+        {
+          "id": "01",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-01/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-01/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-01/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-01/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-01/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-01/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-01/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-01/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "02",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-02/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-02/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-02/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-02/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-02/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-02/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-02/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-02/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "03",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-03/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-03/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-03/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-03/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-03/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-03/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-03/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-03/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "04",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-04/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-04/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-04/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-04/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-04/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-04/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-04/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-04/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "05",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-05/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-05/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-05/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-05/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lower/view-05/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lower/view-05/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lower/view-05/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lower/view-05/citymesh3r-v2_normals.png"
+            }
+          }
+        }
+      ],
+      "videos": {
+        "mesh": {
+          "citygs-v2": "static/videos/qualitative_results/gauu-scene/lower/citygs-v2_mesh.mp4",
+          "citygs-x": "static/videos/qualitative_results/gauu-scene/lower/citygs-x_mesh.mp4",
+          "citymesh3r-v1": "static/videos/qualitative_results/gauu-scene/lower/citymesh3r-v1_mesh.mp4",
+          "citymesh3r-v2": "static/videos/qualitative_results/gauu-scene/lower/citymesh3r-v2_mesh.mp4"
+        }
+      }
+    },
+    {
+      "id": "upper",
+      "label": "CUHK-UPPER",
+      "dataset": "gauu-scene",
+      "images": [
+        {
+          "id": "01",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-01/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-01/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-01/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-01/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-01/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-01/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-01/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-01/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "02",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-02/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-02/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-02/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-02/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-02/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-02/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-02/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-02/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "03",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-03/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-03/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-03/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-03/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-03/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-03/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-03/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-03/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "04",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-04/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-04/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-04/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-04/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-04/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-04/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-04/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-04/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "05",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-05/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-05/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-05/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-05/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-05/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-05/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-05/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-05/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "06",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-06/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-06/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-06/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-06/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/upper/view-06/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/upper/view-06/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/upper/view-06/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/upper/view-06/citymesh3r-v2_normals.png"
+            }
+          }
+        }
+      ],
+      "videos": {
+        "mesh": {
+          "citygs-v2": "static/videos/qualitative_results/gauu-scene/upper/citygs-v2_mesh.mp4",
+          "citygs-x": "static/videos/qualitative_results/gauu-scene/upper/citygs-x_mesh.mp4",
+          "citymesh3r-v1": "static/videos/qualitative_results/gauu-scene/upper/citymesh3r-v1_mesh.mp4",
+          "citymesh3r-v2": "static/videos/qualitative_results/gauu-scene/upper/citymesh3r-v2_mesh.mp4"
+        }
+      }
+    },
+    {
+      "id": "lfls",
+      "label": "LFLS",
+      "dataset": "gauu-scene",
+      "images": [
+        {
+          "id": "01",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lfls/view-01/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lfls/view-01/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lfls/view-01/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lfls/view-01/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lfls/view-01/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lfls/view-01/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lfls/view-01/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lfls/view-01/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "02",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lfls/view-02/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lfls/view-02/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lfls/view-02/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lfls/view-02/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/lfls/view-02/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/lfls/view-02/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/lfls/view-02/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/lfls/view-02/citymesh3r-v2_normals.png"
+            }
+          }
+        }
+      ],
+      "videos": {
+        "mesh": {
+          "citygs-v2": "static/videos/qualitative_results/gauu-scene/lfls/citygs-v2_mesh.mp4",
+          "citygs-x": "static/videos/qualitative_results/gauu-scene/lfls/citygs-x_mesh.mp4",
+          "citymesh3r-v1": "static/videos/qualitative_results/gauu-scene/lfls/citymesh3r-v1_mesh.mp4",
+          "citymesh3r-v2": "static/videos/qualitative_results/gauu-scene/lfls/citymesh3r-v2_mesh.mp4"
+        }
+      }
+    },
+    {
+      "id": "sziit",
+      "label": "SZIIT",
+      "dataset": "gauu-scene",
+      "images": [
+        {
+          "id": "01",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/sziit/view-01/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/sziit/view-01/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/sziit/view-01/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/sziit/view-01/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/sziit/view-01/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/sziit/view-01/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/sziit/view-01/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/sziit/view-01/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "02",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/sziit/view-02/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/sziit/view-02/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/sziit/view-02/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/sziit/view-02/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/sziit/view-02/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/sziit/view-02/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/sziit/view-02/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/sziit/view-02/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "03",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/sziit/view-03/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/sziit/view-03/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/sziit/view-03/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/sziit/view-03/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/gauu-scene/sziit/view-03/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/gauu-scene/sziit/view-03/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/gauu-scene/sziit/view-03/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/gauu-scene/sziit/view-03/citymesh3r-v2_normals.png"
+            }
+          }
+        }
+      ],
+      "videos": {
+        "mesh": {
+          "citygs-v2": "static/videos/qualitative_results/gauu-scene/sziit/citygs-v2_mesh.mp4",
+          "citygs-x": "static/videos/qualitative_results/gauu-scene/sziit/citygs-x_mesh.mp4",
+          "citymesh3r-v1": "static/videos/qualitative_results/gauu-scene/sziit/citymesh3r-v1_mesh.mp4",
+          "citymesh3r-v2": "static/videos/qualitative_results/gauu-scene/sziit/citymesh3r-v2_mesh.mp4"
+        }
+      }
+    },
+    {
+      "id": "residence",
+      "label": "Residence",
+      "dataset": "urban-scene-3d",
+      "images": [
+        {
+          "id": "01",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-01/citymesh3r-v2_normals.png"
+            }
+          }
+        },
+        {
+          "id": "02",
+          "renders": {
+            "mesh": {
+              "citygs-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citygs-v2_mesh.png",
+              "citygs-x": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citygs-x_mesh.png",
+              "citymesh3r-v1": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citymesh3r-v1_mesh.png",
+              "citymesh3r-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citymesh3r-v2_mesh.png"
+            },
+            "normals": {
+              "citygs-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citygs-v2_normals.png",
+              "citygs-x": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citygs-x_normals.png",
+              "citymesh3r-v1": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citymesh3r-v1_normals.png",
+              "citymesh3r-v2": "static/images/qualitative_results/urban-scene-3d/residence/view-02/citymesh3r-v2_normals.png"
+            }
+          }
+        }
+      ],
+      "videos": {}
+    }
+  ]
+}
